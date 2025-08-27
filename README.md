@@ -1,181 +1,196 @@
-# Convertidor de Excel a DataFrame
+# 📊 Generador de Reportes de Comisiones por Categoría
 
-Este script te permite convertir archivos Excel (.xlsx, .xls) en DataFrames de pandas con múltiples opciones de configuración.
+## 📋 Descripción
 
-## Características
+Este proyecto automatiza la generación de reportes de comisiones a partir de archivos Excel de ventas. El sistema procesa datos de ventas, los organiza por categorías y genera reportes detallados con cálculos de comisiones específicos para diferentes métodos de pago.
 
-- ✅ Lectura de archivos Excel (.xlsx y .xls)
-- ✅ Selección de hojas específicas
-- ✅ Filtrado de columnas
-- ✅ Salto de filas iniciales
-- ✅ Información detallada del DataFrame
-- ✅ Exportación a múltiples formatos (CSV, Excel, JSON)
-- ✅ Modo interactivo y línea de comandos
-- ✅ Manejo de errores robusto
+### ✨ Características Principales
 
-## Instalación
+- **📁 Procesamiento automático** de archivos Excel de ventas
+- **🏷️ Separación por categorías** de productos
+- **💰 Cálculo de comisiones** diferenciado por método de pago:
+  - **Efectivo y Transferencia**: Sin comisión (neto = bruto)
+  - **Débito y Crédito**: Comisión Transbank del 3%
+- **📅 Reportes por períodos** con 4 rangos de fechas configurables
+- **📊 Cálculo automático de IVA** (19%)
+- **📋 Cuadros resumen** con totales para facturación
+- **💾 Exportación a Excel** con formato profesional
 
-1. Asegúrate de tener Python 3.7+ instalado
-2. Instala las dependencias:
+## 🛠️ Requisitos del Sistema
+
+### Software Necesario
+- **Python 3.8 o superior**
+- **Microsoft Excel** (para visualizar los reportes generados)
+- **Windows 10/11** (recomendado)
+
+## 🚀 Instalación
+
+### 1. Instalar Python
+
+#### Opción A: Desde python.org (Recomendado)
+1. Ve a [python.org/downloads](https://www.python.org/downloads/)
+2. Descarga Python 3.12 o superior
+3. **Importante**: Durante la instalación, marca "Add Python to PATH"
+
+#### Opción B: Verificar instalación existente
+```bash
+python --version
+```
+
+### 2. Clonar el Repositorio
+
+```bash
+git clone https://github.com/ppjocarlos/Informes_maria.git
+cd Informes_maria
+```
+
+### 3. Crear Ambiente Virtual
+
+#### En Windows (PowerShell/CMD):
+```bash
+python -m venv env
+env\Scripts\activate
+```
+
+#### En Windows (Git Bash):
+```bash
+python -m venv env
+source env/Scripts/activate
+```
+
+#### En macOS/Linux:
+```bash
+python -m venv env
+source env/bin/activate
+```
+
+### 4. Instalar Dependencias
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Uso
-
-### Modo Interactivo
-
-Ejecuta el script sin argumentos para usar el modo interactivo:
+### 5. Verificar Instalación
 
 ```bash
 python main.py
 ```
 
-El script te guiará paso a paso para:
-- Seleccionar el archivo Excel
-- Elegir la hoja a leer
-- Ver información del DataFrame
-- Guardar el resultado
+## 📖 Uso del Sistema
 
-### Línea de Comandos
+### 1. Preparar Archivo Excel
 
-#### Uso Básico
+Tu archivo Excel debe contener las siguientes columnas:
+- **FECHA**: Fecha de la venta (formato DD-MM-YYYY)
+- **ARTICULO**: Código o nombre del artículo
+- **DESCRIPCION**: Descripción del producto
+- **CATEGORIA**: Categoría del producto
+- **CANTIDAD**: Cantidad vendida
+- **PRECIO UNITARIO**: Precio unitario sin IVA
+- **TOTAL**: Total de la venta sin IVA
+- **FORMA DE PAGO**: Método de pago (Efectivo, Transferencia, Débito, Crédito)
 
-```bash
-# Leer la primera hoja de un archivo Excel
-python main.py datos.xlsx
-
-# Leer una hoja específica por nombre
-python main.py datos.xlsx --hoja "Hoja1"
-
-# Leer una hoja específica por índice
-python main.py datos.xlsx --hoja 0
-```
-
-#### Opciones Avanzadas
+### 2. Ejecutar el Programa
 
 ```bash
-# Listar todas las hojas disponibles
-python main.py datos.xlsx --listar-hojas
-
-# Leer columnas específicas
-python main.py datos.xlsx --columnas "Nombre" "Edad" "Ciudad"
-
-# Saltar las primeras 2 filas
-python main.py datos.xlsx --skip-rows 2
-
-# Guardar el resultado en CSV
-python main.py datos.xlsx --guardar salida.csv
-
-# Guardar en formato Excel
-python main.py datos.xlsx --guardar salida.xlsx --formato excel
-
-# Guardar en formato JSON
-python main.py datos.xlsx --guardar salida.json --formato json
+python main.py
 ```
 
-#### Combinando Opciones
+### 3. Seguir el Menú Interactivo
 
+El sistema te solicitará:
+
+1. **📁 Ruta del archivo Excel**: Ingresa la ruta completa o relativa
+   ```
+   Ejemplo: VENTAS_JULIO_TODOS.xlsx
+   ```
+
+2. **💾 Nombre del archivo de salida**: Define el nombre del reporte
+   ```
+   Ejemplo: reporte_comisiones_julio
+   ```
+
+3. **📅 Rango de meses**: Especifica los meses para los períodos
+   ```
+   Mes de inicio (1-12): 6
+   Mes de fin (1-12): 7
+   ```
+
+4. **📆 Año**: Define el año (por defecto 2025)
+   ```
+   Año (Enter para 2025): 2025
+   ```
+
+### 4. Resultado
+
+El sistema generará un archivo Excel con:
+- **Una hoja por categoría** de productos
+- **Reportes de comisiones** con 4 períodos de fechas
+- **Cuadros resumen** con totales brutos y netos
+- **Datos detallados** de todas las ventas
+- **Espaciado profesional** para mejor legibilidad
+
+## 📊 Estructura del Reporte Generado
+
+### Períodos de Comisiones
+El sistema genera 4 períodos automáticamente:
+1. **26/MM - 05/MM+1**: Del 26 del mes inicial al 05 del mes siguiente
+2. **06/MM+1 - 12/MM+1**: Del 06 al 12 del mes final
+3. **13/MM+1 - 19/MM+1**: Del 13 al 19 del mes final
+4. **20/MM+1 - 25/MM+1**: Del 20 al 25 del mes final
+
+### Cálculos de Comisión
+- **Efectivo**: Neto = Bruto (sin comisión)
+- **Transferencia**: Neto = Bruto (sin comisión)
+- **Débito**: Neto = Bruto - (Bruto × 3%)
+- **Crédito**: Neto = Bruto - (Bruto × 3%)
+
+### Cuadro Resumen
+- **Total Bruto**: Suma de todas las ventas con IVA
+- **Total Neto**: Total bruto menos comisiones
+- **Total sin IVA**: Neto ÷ 1.19
+- **IVA Desglosado**: Total para facturación
+
+## 🔧 Solución de Problemas
+
+### Error: "No se encontró ninguna de las columnas necesarias"
+- Verifica que tu archivo Excel contenga las columnas requeridas
+- Revisa que los nombres de las columnas coincidan exactamente
+
+### Error: "No se pudo leer el archivo Excel"
+- Verifica que la ruta del archivo sea correcta
+- Asegúrate de que el archivo no esté abierto en Excel
+- Confirma que el archivo tenga extensión `.xlsx` o `.xls`
+
+### Error: "No hay ventas en el período"
+- Verifica el formato de las fechas en tu Excel
+- Confirma que las fechas estén en el rango especificado
+- Revisa que la columna FECHA no esté vacía
+
+### Problemas con el Ambiente Virtual
 ```bash
-# Leer hoja específica, columnas específicas y guardar
-python main.py datos.xlsx --hoja "Ventas" --columnas "Fecha" "Producto" "Precio" --guardar ventas.csv
+# Desactivar ambiente actual
+deactivate
+
+# Eliminar ambiente
+rmdir /s env
+
+# Crear nuevo ambiente
+python -m venv env
+env\Scripts\activate
+pip install -r requirements.txt
 ```
 
-## Parámetros Disponibles
+## 📁 Estructura del Proyecto
 
-| Parámetro | Abreviatura | Descripción |
-|-----------|-------------|-------------|
-| `archivo` | - | Ruta al archivo Excel (obligatorio) |
-| `--hoja` | `-s` | Nombre o índice de la hoja a leer |
-| `--columnas` | `-c` | Lista de columnas específicas a leer |
-| `--skip-rows` | `-r` | Número de filas a saltar al inicio |
-| `--listar-hojas` | `-l` | Listar todas las hojas disponibles |
-| `--guardar` | `-g` | Archivo de salida para guardar |
-| `--formato` | `-f` | Formato de salida (csv, excel, json) |
-
-## Ejemplos de Uso
-
-### Ejemplo 1: Análisis Rápido
-```bash
-python main.py ventas_2024.xlsx
 ```
-Esto leerá la primera hoja y mostrará información completa del DataFrame.
-
-### Ejemplo 2: Extracción de Datos Específicos
-```bash
-python main.py empleados.xlsx --hoja "Personal" --columnas "ID" "Nombre" "Departamento" --guardar personal.csv
-```
-Esto extraerá solo las columnas especificadas y las guardará en CSV.
-
-### Ejemplo 3: Exploración de Archivo
-```bash
-python main.py datos_complejos.xlsx --listar-hojas
-```
-Esto te mostrará todas las hojas disponibles para que puedas elegir la correcta.
-
-## Información del DataFrame
-
-El script muestra automáticamente:
-
-- **Dimensiones**: Número de filas y columnas
-- **Tipos de datos**: Tipo de cada columna
-- **Vista previa**: Primeras y últimas 5 filas
-- **Información general**: Memoria, tipos, valores no nulos
-- **Estadísticas descriptivas**: Para columnas numéricas
-- **Valores nulos**: Identificación de datos faltantes
-
-## Formatos de Salida
-
-### CSV
-- Formato estándar separado por comas
-- Codificación UTF-8
-- Sin índice
-
-### Excel
-- Archivo .xlsx
-- Sin índice
-- Mantiene formato de datos
-
-### JSON
-- Formato orientado a registros
-- Indentado para legibilidad
-- Ideal para APIs o procesamiento web
-
-## Manejo de Errores
-
-El script incluye manejo robusto de errores para:
-
-- Archivos no encontrados
-- Formatos de archivo no válidos
-- Hojas inexistentes
-- Columnas no disponibles
-- Problemas de permisos
-- Errores de lectura de Excel
-
-## Dependencias
-
-- `pandas`: Manipulación de datos
-- `openpyxl`: Lectura de archivos .xlsx
-- `xlrd`: Lectura de archivos .xls
-- `numpy`: Operaciones numéricas
-
-## Solución de Problemas
-
-### Error: "No module named 'pandas'"
-```bash
-pip install pandas openpyxl xlrd
+Informes_maria/
+├── main.py              # Archivo principal del programa
+├── requirements.txt     # Dependencias de Python
+├── README.md           # Este archivo de documentación
+├── .gitignore          # Archivos ignorados por Git
+├── env/                # Ambiente virtual (no incluido en Git)
+└── ejemplos/           # Archivos de ejemplo (si los hay)
 ```
 
-### Error: "El archivo no existe"
-Verifica que la ruta del archivo sea correcta y que el archivo esté en el directorio especificado.
-
-### Error: "Formato no soportado"
-Asegúrate de que el archivo sea un Excel válido (.xlsx o .xls).
-
-### Error: "Hoja no encontrada"
-Usa `--listar-hojas` para ver las hojas disponibles en tu archivo.
-
-## Contribuir
-
-Si encuentras algún problema o tienes sugerencias de mejora, no dudes en crear un issue o pull request. 
+**Desarrollado para automatizar reportes de comisiones de ventas** 🚀
